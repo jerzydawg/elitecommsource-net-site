@@ -1,0 +1,37 @@
+---
+/**
+ * Minimal Navbar - Clean, simple navigation
+ * Logo left, minimal links, single CTA
+ */
+import { getDesignDNA, getSiteName } from '../../lib/site-config';
+
+const designDNA = getDesignDNA();
+const siteName = getSiteName();
+---
+
+<nav class="bg-white/95 backdrop-blur-sm sticky top-0 z-40 border-b border-gray-100">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-14">
+      <!-- Logo -->
+      <a href="/" class="flex items-center space-x-2">
+        <div class="w-8 h-8 rounded-md flex items-center justify-center" style={`background: ${designDNA.colors.primary};`}>
+          <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+          </svg>
+        </div>
+        <span class="font-semibold text-gray-900">{siteName}</span>
+      </a>
+
+      <!-- Minimal Navigation -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="/eligibility" class="text-sm text-gray-600 hover:text-gray-900 transition-colors">Eligibility</a>
+        <a href="/providers" class="text-sm text-gray-600 hover:text-gray-900 transition-colors">Providers</a>
+        <a href="/faq" class="text-sm text-gray-600 hover:text-gray-900 transition-colors">FAQ</a>
+        <a href="/apply" class="no-underline text-sm font-medium py-2 px-4 rounded-md transition-all duration-200" style={`background: ${designDNA.colors.primary}; color: white;`}>
+          Get Started
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+

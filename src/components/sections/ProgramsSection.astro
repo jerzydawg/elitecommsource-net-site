@@ -1,0 +1,80 @@
+---
+/**
+ * Programs Overview Section
+ * Shows Lifeline, ACP, and Tribal program cards
+ */
+import { getDesignDNA, getKeyword } from '../../lib/site-config';
+import { getContentVariations, getDomain } from '../../lib/site-config';
+
+const designDNA = getDesignDNA();
+const keyword = getKeyword();
+const domain = getDomain();
+
+// Get content variations
+import { getContentVariations as getVariations } from '../../lib/city-content-variations';
+const content = getVariations(domain);
+---
+
+<section class="py-12 md:py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-gray-900 mb-8 md:mb-12">
+      Free Government Phone Programs
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      <!-- Lifeline Program -->
+      <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+        <div class="text-4xl mb-4" style={`color: ${designDNA.colors.primary};`}>{content.icons.phone}</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Lifeline {keyword}</h3>
+        <p class="text-gray-600 mb-4">
+          Federal phone assistance program for qualifying households. 
+          Receive monthly discounts on communication services.
+        </p>
+        <ul class="text-sm text-gray-600 mb-4 space-y-1">
+          <li>• Monthly service discount</li>
+          <li>• Available nationwide</li>
+          <li>• Income-based qualification</li>
+        </ul>
+        <a href="/lifeline-program" class="font-semibold hover:opacity-80" style={`color: ${designDNA.colors.primary};`}>
+          Learn More →
+        </a>
+      </div>
+
+      <!-- ACP Program -->
+      <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+        <div class="text-4xl mb-4" style={`color: ${designDNA.colors.accent};`}>{content.icons.money}</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Affordable Connectivity Program</h3>
+        <p class="text-gray-600 mb-4">
+          Federal digital access initiative providing internet 
+          and device assistance to eligible households.
+        </p>
+        <ul class="text-sm text-gray-600 mb-4 space-y-1">
+          <li>• Free internet service</li>
+          <li>• One-time device discount</li>
+          <li>• Expanded eligibility criteria</li>
+        </ul>
+        <a href="/acp-program" class="font-semibold hover:opacity-80" style={`color: ${designDNA.colors.accent};`}>
+          Learn More →
+        </a>
+      </div>
+
+      <!-- Tribal Programs -->
+      <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-300">
+        <div class="text-4xl mb-4" style={`color: ${designDNA.colors.secondary};`}>{content.icons.support}</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Tribal Free Government Phone</h3>
+        <p class="text-gray-600 mb-4">
+          Specialized federal assistance for tribal communities with 
+          enhanced benefits and expanded qualification criteria.
+        </p>
+        <ul class="text-sm text-gray-600 mb-4 space-y-1">
+          <li>• Enhanced monthly discount</li>
+          <li>• Tribal land benefits</li>
+          <li>• Community-specific support</li>
+        </ul>
+        <a href="/tribal-programs" class="font-semibold hover:opacity-80" style={`color: ${designDNA.colors.secondary};`}>
+          Learn More →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
